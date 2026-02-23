@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Istanbul NLP Generator — Hakan Berke Şiranur</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <header class="header scrolled">
+        <div class="header__inner container">
+            <a class="header__brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo"
+                    class="header__logo-img"><span>Berke Şiranur</span></a>
+            <nav class="header__nav" id="main-nav">
+                <a href="../index.html#projects" class="nav__link" data-i18n="nav.projects">Projeler</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn" id="lang-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span class="lang-btn__text">TR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width:12px;height:12px">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
+                        <button class="lang-option" data-lang="en">🇬🇧 English</button>
+                        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                    </div>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle"
+                aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <a href="../index.html#projects" class="project-hero__back">← <span
+                    data-i18n="nav.projects">Projeler</span></a>
+            <h1 class="project-hero__title reveal">📝 Istanbul NLP Text Generator</h1>
+            <p class="project-hero__desc reveal" data-i18n="projects.nlp.desc">
+                Transformer tabanlı (GPT-2/T5) şehir yer tanımları için parafraz üreteci.
+            </p>
+            <div class="project-hero__tags reveal">
+                <span class="tag">Python</span>
+                <span class="tag">NLP</span>
+                <span class="tag">GPT-2</span>
+                <span class="tag">T5</span>
+                <span class="tag">Transformers</span>
+                <span class="tag">HuggingFace</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">PIPELINE</span>
+            <h2 class="section__title reveal">NLP Pipeline</h2>
+            <div class="architecture reveal">
+                <div class="arch-step card">
+                    <div class="arch-step__num">1</div>
+                    <div class="arch-step__title">Data Collection</div>
+                    <div class="arch-step__desc">Istanbul landmark texts</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">2</div>
+                    <div class="arch-step__title">Preprocessing</div>
+                    <div class="arch-step__desc">Tokenization & cleaning</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">3</div>
+                    <div class="arch-step__title">Fine-tuning</div>
+                    <div class="arch-step__desc">GPT-2 / T5 training</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">4</div>
+                    <div class="arch-step__title">Generation</div>
+                    <div class="arch-step__desc">Paraphrased descriptions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">FEATURES</span>
+            <h2 class="section__title reveal">Key Features</h2>
+            <div class="features-list reveal-stagger">
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🏛️</div>
+                    <div>
+                        <div class="feature-item__title">Landmark Dataset</div>
+                        <div class="feature-item__desc">Curated dataset of Istanbul's historic landmarks and their
+                            descriptions for training.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🤖</div>
+                    <div>
+                        <div class="feature-item__title">Dual Model Approach</div>
+                        <div class="feature-item__desc">Compares GPT-2 (autoregressive) and T5 (seq2seq) for
+                            paraphrasing quality.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📊</div>
+                    <div>
+                        <div class="feature-item__title">Evaluation Metrics</div>
+                        <div class="feature-item__desc">BLEU, ROUGE, and human evaluation to measure paraphrase quality
+                            and diversity.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🔄</div>
+                    <div>
+                        <div class="feature-item__title">Transfer Learning</div>
+                        <div class="feature-item__desc">Pre-trained models fine-tuned on domain-specific data for better
+                            results.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">CODE</span>
+            <h2 class="section__title reveal">Code Highlights</h2>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 gpt2_paraphrase.py — GPT-2 Fine-tuning <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">GPT2LMHeadModel</span>, <span class="cls">GPT2Tokenizer</span>
+<span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">Trainer</span>, <span class="cls">TrainingArguments</span>
+
+<span class="cm"># Pre-trained GPT-2 modelini yükle</span>
+model = <span class="cls">GPT2LMHeadModel</span>.from_pretrained(<span class="str">"gpt2"</span>)
+tokenizer = <span class="cls">GPT2Tokenizer</span>.from_pretrained(<span class="str">"gpt2"</span>)
+
+<span class="cm"># İstanbul landmark verileri ile fine-tune</span>
+training_args = <span class="cls">TrainingArguments</span>(
+    output_dir=<span class="str">"./results"</span>,
+    num_train_epochs=<span class="num">5</span>,
+    per_device_train_batch_size=<span class="num">4</span>,
+    learning_rate=<span class="num">5e-5</span>,
+    warmup_steps=<span class="num">100</span>,
+    weight_decay=<span class="num">0.01</span>,
+    logging_dir=<span class="str">"./logs"</span>,
+)
+
+trainer = <span class="cls">Trainer</span>(
+    model=model,
+    args=training_args,
+    train_dataset=landmark_dataset,
+)
+
+trainer.train()</pre>
+                </div>
+            </div>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 t5_paraphrase.py — T5 Paraphrasing <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">from</span> transformers <span class="kw">import</span> <span class="cls">T5ForConditionalGeneration</span>, <span class="cls">T5Tokenizer</span>
+
+<span class="cm"># T5 modeli ile parafraz üret</span>
+model = <span class="cls">T5ForConditionalGeneration</span>.from_pretrained(<span class="str">"t5-base"</span>)
+tokenizer = <span class="cls">T5Tokenizer</span>.from_pretrained(<span class="str">"t5-base"</span>)
+
+<span class="kw">def</span> <span class="fn">paraphrase</span>(text, num_return=<span class="num">3</span>):
+    <span class="str">"""Verilen metni parafraze et."""</span>
+    input_text = <span class="kw">f</span><span class="str">"paraphrase: {text}"</span>
+
+    inputs = tokenizer.encode(
+        input_text, return_tensors=<span class="str">"pt"</span>,
+        max_length=<span class="num">512</span>, truncation=<span class="kw">True</span>
+    )
+
+    outputs = model.generate(
+        inputs,
+        max_length=<span class="num">256</span>,
+        num_beams=<span class="num">5</span>,
+        num_return_sequences=num_return,
+        temperature=<span class="num">1.5</span>,
+        no_repeat_ngram_size=<span class="num">3</span>,
+    )
+
+    results = []
+    <span class="kw">for</span> output <span class="kw">in</span> outputs:
+        text = tokenizer.decode(output, skip_special_tokens=<span class="kw">True</span>)
+        results.append(text)
+
+    <span class="kw">return</span> results
+
+<span class="cm"># Örnek kullanım</span>
+original = <span class="str">"The Hagia Sophia is a Byzantine cathedral in Istanbul."</span>
+paraphrases = paraphrase(original)
+<span class="kw">for</span> p <span class="kw">in</span> paraphrases:
+    <span class="fn">print</span>(<span class="kw">f</span><span class="str">"→ {p}"</span>)</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <a href="https://github.com/berkesiranurr" target="_blank" rel="noopener" class="btn btn--primary">🐙
+                GitHub'da İncele</a>
+            <a href="../index.html#projects" class="btn btn--ghost" style="margin-left:1rem;">← Tüm Projeler</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner"><span class="footer__copy">&copy; <span id="year"></span> Hakan Berke
+                    Şiranur</span></div>
+        </div>
+    </footer>
+    <script src="../js/translations.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

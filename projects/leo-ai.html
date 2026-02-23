@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leo AI — Hakan Berke Şiranur</title>
+    <meta name="description"
+        content="Leo AI: Voice-controlled robot assistant with Whisper STT, Gemini AI brain, and edge-tts." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <!-- HEADER -->
+    <header class="header scrolled">
+        <div class="header__inner container">
+            <a class="header__brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo"
+                    class="header__logo-img"><span>Berke Şiranur</span></a>
+            <nav class="header__nav" id="main-nav">
+                <a href="../index.html#projects" class="nav__link" data-i18n="nav.projects">Projeler</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn" id="lang-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span class="lang-btn__text">TR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width:12px;height:12px">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
+                        <button class="lang-option" data-lang="en">🇬🇧 English</button>
+                        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                    </div>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- PROJECT HERO -->
+    <section class="project-hero">
+        <div class="container">
+            <a href="../index.html#projects" class="project-hero__back">← <span
+                    data-i18n="nav.projects">Projeler</span></a>
+
+            <h1 class="project-hero__title reveal">🐕 Leo AI</h1>
+            <p class="project-hero__desc reveal" data-i18n="projects.leo.desc">
+                Wake word, konuşma tanıma (Whisper), AI beyin (Gemini) ve metin sentezi ile çalışan interaktif sesli
+                asistan.
+            </p>
+            <div class="project-hero__tags reveal">
+                <span class="tag">Python</span>
+                <span class="tag">Whisper</span>
+                <span class="tag">Gemini API</span>
+                <span class="tag">PyQt6</span>
+                <span class="tag">edge-tts</span>
+                <span class="tag">Speaker Recognition</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">ARCHITECTURE</span>
+            <h2 class="section__title reveal">Pipeline Overview</h2>
+
+            <div class="architecture reveal">
+                <div class="arch-step card">
+                    <div class="arch-step__num">1</div>
+                    <div class="arch-step__title">Wake Word</div>
+                    <div class="arch-step__desc">"Hey Leo" detection</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">2</div>
+                    <div class="arch-step__title">STT (Whisper)</div>
+                    <div class="arch-step__desc">Speech → Text</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">3</div>
+                    <div class="arch-step__title">Speaker ID</div>
+                    <div class="arch-step__desc">Voice recognition</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">4</div>
+                    <div class="arch-step__title">Brain (Gemini)</div>
+                    <div class="arch-step__desc">Intent → Action</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">5</div>
+                    <div class="arch-step__title">Skills</div>
+                    <div class="arch-step__desc">Weather, Recipe, Music...</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">6</div>
+                    <div class="arch-step__title">TTS (edge-tts)</div>
+                    <div class="arch-step__desc">Text → Speech</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">FEATURES</span>
+            <h2 class="section__title reveal">Key Features</h2>
+
+            <div class="features-list reveal-stagger">
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🎤</div>
+                    <div>
+                        <div class="feature-item__title">Wake Word Detection</div>
+                        <div class="feature-item__desc">"Hey Leo" with configurable threshold for hands-free activation.
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🗣️</div>
+                    <div>
+                        <div class="feature-item__title">Speaker Recognition</div>
+                        <div class="feature-item__desc">Identifies users by voice with similarity-based profile
+                            matching.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🧠</div>
+                    <div>
+                        <div class="feature-item__title">AI Brain (Gemini)</div>
+                        <div class="feature-item__desc">Natural language understanding with intent classification and
+                            action routing.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🍳</div>
+                    <div>
+                        <div class="feature-item__title">Interactive Skills</div>
+                        <div class="feature-item__desc">Weather, recipes (step-by-step), Spotify control, web search,
+                            and general chat.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🖥️</div>
+                    <div>
+                        <div class="feature-item__title">PyQt6 GUI</div>
+                        <div class="feature-item__desc">Fullscreen GUI with state animations, info cards, and progress
+                            tracking.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📚</div>
+                    <div>
+                        <div class="feature-item__title">Learning Engine</div>
+                        <div class="feature-item__desc">Knowledge base with caching for offline support and continuous
+                            learning.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CODE SNIPPETS -->
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">CODE</span>
+            <h2 class="section__title reveal">Code Highlights</h2>
+
+            <!-- Main Pipeline -->
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">
+                        📄 main.py
+                        <span class="code-block__lang">Python</span>
+                    </span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="cm"># ===== Ana İşleme Döngüsü =====</span>
+<span class="kw">def</span> <span class="fn">process_interaction</span>(<span class="var">self</span>):
+    <span class="str">"""Tek bir etkileşimi işle: dinle → tanı → düşün → yanıtla."""</span>
+
+    <span class="cm"># 1. Ses kaydı al + metne çevir</span>
+    logger.info(<span class="str">"🎤 Dinleniyor..."</span>)
+    result = stt.listen_and_transcribe(
+        callback_on_start=<span class="kw">lambda</span>: logger.info(<span class="str">"Kayıt başladı!"</span>)
+    )
+
+    text = result.get(<span class="str">"text"</span>, <span class="str">""</span>).strip()
+    detected_lang = result.get(<span class="str">"language"</span>, <span class="str">"tr"</span>)
+
+    <span class="cm"># 2. Konuşmacı tanıma</span>
+    <span class="kw">if</span> speaker_rec.has_profiles():
+        audio = stt.get_last_audio()
+        speaker_result = speaker_rec.identify(audio)
+        <span class="kw">if</span> speaker_result[<span class="str">"user"</span>]:
+            current_user = speaker_result[<span class="str">"user"</span>]
+
+    <span class="cm"># 3. Brain ile düşün</span>
+    decision = brain.think(text)
+    logger.info(<span class="kw">f</span><span class="str">"🎯 Karar: {decision['action']}"</span>)
+
+    <span class="cm"># 4. Beceriyi çalıştır</span>
+    skill = skills_map.get(decision[<span class="str">"action"</span>], chat_skill)
+    skill_result = skill.execute(params, user_name=current_user)
+
+    <span class="cm"># 5. Seslendir</span>
+    tts.speak(response_text, detected_lang)</pre>
+                </div>
+            </div>
+
+            <!-- Skills Map -->
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">
+                        📄 main.py — Skills Registration
+                        <span class="code-block__lang">Python</span>
+                    </span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="cm"># Skill modüllerini yükle ve yapılandır</span>
+<span class="kw">from</span> skills.weather_skill <span class="kw">import</span> <span class="cls">WeatherSkill</span>
+<span class="kw">from</span> skills.recipe_skill <span class="kw">import</span> <span class="cls">RecipeSkill</span>
+<span class="kw">from</span> skills.spotify_skill <span class="kw">import</span> <span class="cls">SpotifySkill</span>
+<span class="kw">from</span> skills.web_search_skill <span class="kw">import</span> <span class="cls">WebSearchSkill</span>
+<span class="kw">from</span> skills.chat_skill <span class="kw">import</span> <span class="cls">ChatSkill</span>
+
+<span class="cm"># Her skill'e bağımlılıklarını ver</span>
+<span class="kw">for</span> skill <span class="kw">in</span> [weather, recipe, spotify, search, chat]:
+    skill.set_dependencies(brain=brain, tts=tts, learning=learning)
+
+<span class="cm"># Eylem → Skill eşleştirmesi</span>
+skills_map = {
+    <span class="str">"get_weather"</span>:   weather_skill,
+    <span class="str">"get_recipe"</span>:    recipe_skill,
+    <span class="str">"play_music"</span>:    spotify_skill,
+    <span class="str">"search_web"</span>:    search_skill,
+    <span class="str">"general_chat"</span>:  chat_skill,
+}</pre>
+                </div>
+            </div>
+
+            <!-- Speaker Enrollment -->
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">
+                        📄 main.py — Speaker Enrollment
+                        <span class="code-block__lang">Python</span>
+                    </span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">def</span> <span class="fn">_handle_enrollment</span>(text, stt, speaker_rec, tts, user_mgr, window):
+    <span class="str">"""Yeni kullanıcı ses kaydı."""</span>
+    tts.speak(<span class="str">"Tamam! Adını söyle, seni kaydedeyim."</span>, <span class="str">"tr"</span>)
+
+    name_result = stt.listen_and_transcribe()
+    name = name_result.get(<span class="str">"text"</span>, <span class="str">""</span>).strip().title()
+
+    <span class="cm"># 3 farklı cümle ile ses profili oluştur</span>
+    prompts = [
+        <span class="str">"Bugün hava çok güzel."</span>,
+        <span class="str">"Ben yemek yapmayı seviyorum."</span>,
+        <span class="str">"Leo çok akıllı bir köpek."</span>
+    ]
+
+    samples = []
+    <span class="kw">for</span> i, prompt <span class="kw">in</span> <span class="fn">enumerate</span>(prompts):
+        tts.speak(prompt, <span class="str">"tr"</span>)
+        audio = stt.record_audio()
+        <span class="kw">if</span> audio <span class="kw">is not</span> <span class="kw">None</span>:
+            samples.append(audio)
+
+    <span class="kw">if</span> <span class="fn">len</span>(samples) >= <span class="num">2</span>:
+        speaker_rec.enroll_user(name, samples)
+        tts.speak(<span class="kw">f</span><span class="str">"Harika {name}! Artık sesinden tanıyacağım!"</span>, <span class="str">"tr"</span>)</pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GitHub Link -->
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <a href="https://github.com/berkesiranurr" target="_blank" rel="noopener" class="btn btn--primary">
+                🐙 GitHub'da İncele
+            </a>
+            <a href="../index.html#projects" class="btn btn--ghost" style="margin-left:1rem;">
+                ← Tüm Projeler
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <span class="footer__copy">&copy; <span id="year"></span> Hakan Berke Şiranur</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

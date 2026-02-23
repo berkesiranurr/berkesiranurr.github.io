@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Fluffy outer fur circle -->
+  <circle cx="50" cy="52" r="38" fill="#f0f0f0" opacity="0.15"/>
+  
+  <!-- Fluffy face outline - wavy/spiky fur -->
+  <path d="
+    M50 14
+    C42 14, 36 16, 32 20
+    C28 18, 24 20, 22 24
+    C18 26, 15 32, 14 38
+    C12 42, 12 48, 14 54
+    C13 60, 16 65, 20 68
+    C24 76, 32 80, 40 82
+    C44 83, 47 84, 50 84
+    C53 84, 56 83, 60 82
+    C68 80, 76 76, 80 68
+    C84 65, 87 60, 86 54
+    C88 48, 88 42, 86 38
+    C85 32, 82 26, 78 24
+    C76 20, 72 18, 68 20
+    C64 16, 58 14, 50 14Z
+  " fill="white" stroke="rgba(6,182,212,0.3)" stroke-width="1"/>
+  
+  <!-- Left ear -->
+  <path d="M28 28 C24 18, 30 12, 36 18 C34 22, 30 26, 28 28Z" fill="white" stroke="rgba(6,182,212,0.3)" stroke-width="0.8"/>
+  <path d="M30 24 C28 19, 31 16, 34 20Z" fill="#fcc4d0" opacity="0.6"/>
+  
+  <!-- Right ear -->
+  <path d="M72 28 C76 18, 70 12, 64 18 C66 22, 70 26, 72 28Z" fill="white" stroke="rgba(6,182,212,0.3)" stroke-width="0.8"/>
+  <path d="M70 24 C72 19, 69 16, 66 20Z" fill="#fcc4d0" opacity="0.6"/>
+  
+  <!-- Left eye -->
+  <circle cx="38" cy="46" r="4.5" fill="#1a1a2e"/>
+  <circle cx="36.5" cy="44.5" r="1.5" fill="white" opacity="0.8"/>
+  
+  <!-- Right eye -->
+  <circle cx="62" cy="46" r="4.5" fill="#1a1a2e"/>
+  <circle cx="60.5" cy="44.5" r="1.5" fill="white" opacity="0.8"/>
+  
+  <!-- Nose -->
+  <ellipse cx="50" cy="56" rx="4" ry="3.2" fill="#1a1a2e"/>
+  <ellipse cx="49" cy="55" rx="1.2" ry="0.8" fill="white" opacity="0.3"/>
+  
+  <!-- Mouth -->
+  <path d="M46 59 Q50 63 54 59" stroke="#1a1a2e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <line x1="50" y1="59" x2="50" y2="61" stroke="#1a1a2e" stroke-width="1.2" stroke-linecap="round"/>
+  
+  <!-- Tongue (cute) -->
+  <ellipse cx="52" cy="63" rx="2.5" ry="3" fill="#f87171" opacity="0.7"/>
+  
+  <!-- Cheek fluff lines -->
+  <path d="M24 48 C20 46, 18 50, 22 52" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M76 48 C80 46, 82 50, 78 52" stroke="white" stroke-width="1.5" fill="none" opacity="0.5"/>
+</svg>

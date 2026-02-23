@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CafeDS — Hakan Berke Şiranur</title>
+    <meta name="description"
+        content="CafeDS: Distributed ordering system with Bully election, UDP discovery, and WAL persistence." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <header class="header scrolled">
+        <div class="header__inner container">
+            <a class="header__brand" href="../index.html">
+                <img src="../assets/logo.svg" alt="Logo" class="header__logo-img"><span>Berke Şiranur</span>
+            </a>
+            <nav class="header__nav" id="main-nav">
+                <a href="../index.html#projects" class="nav__link" data-i18n="nav.projects">Projeler</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn" id="lang-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span class="lang-btn__text">TR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width:12px;height:12px">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
+                        <button class="lang-option" data-lang="en">🇬🇧 English</button>
+                        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                    </div>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle"
+                aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <a href="../index.html#projects" class="project-hero__back">← <span
+                    data-i18n="nav.projects">Projeler</span></a>
+            <h1 class="project-hero__title reveal">☕ CafeDS</h1>
+            <p class="project-hero__desc reveal" data-i18n="projects.cafeds.desc">
+                UDP keşfi, Bully seçim algoritması ve WAL ile hata toleranslı dağıtık kafe sistemi.
+            </p>
+            <div class="project-hero__tags reveal">
+                <span class="tag">Python</span>
+                <span class="tag">UDP Broadcast</span>
+                <span class="tag">TCP</span>
+                <span class="tag">Bully Algorithm</span>
+                <span class="tag">Write-Ahead Log</span>
+                <span class="tag">Distributed Systems</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">ARCHITECTURE</span>
+            <h2 class="section__title reveal">System Overview</h2>
+
+            <div class="architecture reveal">
+                <div class="arch-step card">
+                    <div class="arch-step__num">1</div>
+                    <div class="arch-step__title">UDP Discovery</div>
+                    <div class="arch-step__desc">Nodes find each other via broadcast</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">2</div>
+                    <div class="arch-step__title">Bully Election</div>
+                    <div class="arch-step__desc">Highest ID becomes leader</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">3</div>
+                    <div class="arch-step__title">Order Submission</div>
+                    <div class="arch-step__desc">Waiter → Leader via TCP</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">4</div>
+                    <div class="arch-step__title">Total Ordering</div>
+                    <div class="arch-step__desc">Leader sequences & broadcasts</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">5</div>
+                    <div class="arch-step__title">WAL Persistence</div>
+                    <div class="arch-step__desc">Fault-tolerant logging</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">FEATURES</span>
+            <h2 class="section__title reveal">Key Features</h2>
+
+            <div class="features-list reveal-stagger">
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📡</div>
+                    <div>
+                        <div class="feature-item__title">Dynamic Discovery</div>
+                        <div class="feature-item__desc">Nodes find each other automatically via UDP broadcast — no
+                            hardcoded IP lists needed.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">👑</div>
+                    <div>
+                        <div class="feature-item__title">Leader Election</div>
+                        <div class="feature-item__desc">Bully algorithm ensures the highest-ID node becomes leader
+                            dynamically.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📋</div>
+                    <div>
+                        <div class="feature-item__title">Total Ordering</div>
+                        <div class="feature-item__desc">Leader sequences all messages; followers use buffers to handle
+                            gaps.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">💾</div>
+                    <div>
+                        <div class="feature-item__title">Write-Ahead Log</div>
+                        <div class="feature-item__desc">WAL ensures fault tolerance — recover state after crashes.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CODE -->
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">CODE</span>
+            <h2 class="section__title reveal">Code Highlights</h2>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 run_node.py — Node Startup <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="cm"># Node başlatma — her node benzersiz bir ID ve role alır</span>
+<span class="kw">import</span> argparse
+
+parser = argparse.<span class="cls">ArgumentParser</span>()
+parser.add_argument(<span class="str">"--id"</span>, type=<span class="fn">int</span>, required=<span class="kw">True</span>)
+parser.add_argument(<span class="str">"--role"</span>, choices=[<span class="str">"leader"</span>, <span class="str">"follower"</span>])
+parser.add_argument(<span class="str">"--tcp-port"</span>, type=<span class="fn">int</span>, required=<span class="kw">True</span>)
+parser.add_argument(<span class="str">"--ui"</span>, choices=[<span class="str">"kitchen"</span>, <span class="str">"waiter"</span>])
+
+<span class="cm"># LAN üzerinde birden fazla laptop:</span>
+<span class="cm"># Laptop A: --id 10 --role leader  --tcp-port 8010 --ui kitchen</span>
+<span class="cm"># Laptop B: --id 3  --role follower --tcp-port 8003 --ui waiter</span>
+<span class="cm"># Laptop C: --id 2  --role follower --tcp-port 8002 --ui waiter</span></pre>
+                </div>
+            </div>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 Bully Election Algorithm <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="cm"># Bully Algorithm: En yüksek ID'li node lider olur</span>
+<span class="cm"># Bir node liderden yanıt alamazsa seçim başlatır</span>
+
+<span class="kw">def</span> <span class="fn">start_election</span>(<span class="var">self</span>):
+    <span class="str">"""Bully election başlat."""</span>
+    higher_nodes = [
+        n <span class="kw">for</span> n <span class="kw">in</span> <span class="var">self</span>.known_nodes
+        <span class="kw">if</span> n.node_id > <span class="var">self</span>.node_id
+    ]
+
+    <span class="kw">if not</span> higher_nodes:
+        <span class="cm"># Ben en yüksek ID'yim → Lider ol!</span>
+        <span class="var">self</span>.become_leader()
+        <span class="var">self</span>.broadcast_victory()
+        <span class="kw">return</span>
+
+    <span class="cm"># Daha yüksek ID'li node'lara ELECTION mesajı gönder</span>
+    <span class="kw">for</span> node <span class="kw">in</span> higher_nodes:
+        <span class="var">self</span>.send_message(node, {
+            <span class="str">"type"</span>: <span class="str">"ELECTION"</span>,
+            <span class="str">"from_id"</span>: <span class="var">self</span>.node_id
+        })
+
+    <span class="cm"># Yanıt bekle — gelmezse lider ol</span>
+    <span class="var">self</span>.wait_for_response(timeout=<span class="num">5</span>)</pre>
+                </div>
+            </div>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 UDP Discovery <span
+                            class="code-block__lang">Bash</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="cm"># Terminal 1: Leader (Kitchen Display)</span>
+$ CAFEDS_SINGLE_PC=<span class="num">1</span> PYTHONPATH=. python run_node.py \
+    --id <span class="num">10</span> --role leader --tcp-port <span class="num">8010</span> --ui kitchen
+
+<span class="cm"># Terminal 2: Waiter Node</span>
+$ CAFEDS_SINGLE_PC=<span class="num">1</span> PYTHONPATH=. python run_node.py \
+    --id <span class="num">3</span> --role follower --tcp-port <span class="num">8003</span> --ui waiter
+
+<span class="cm"># Terminal 3: Another Waiter</span>
+$ CAFEDS_SINGLE_PC=<span class="num">1</span> PYTHONPATH=. python run_node.py \
+    --id <span class="num">2</span> --role follower --tcp-port <span class="num">8002</span> --ui waiter
+
+<span class="cm"># Waiter terminalinde sipariş ver:</span>
+<span class="cm"># > Espresso   → Tüm node'lara iletilir!</span></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <a href="https://github.com/berkesiranurr/distrubuted_systems_cafe" target="_blank" rel="noopener"
+                class="btn btn--primary">🐙 GitHub'da İncele</a>
+            <a href="../index.html#projects" class="btn btn--ghost" style="margin-left:1rem;">← Tüm Projeler</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner"><span class="footer__copy">&copy; <span id="year"></span> Hakan Berke
+                    Şiranur</span></div>
+        </div>
+    </footer>
+    <script src="../js/translations.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

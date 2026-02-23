@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ad Hoc Routing — Hakan Berke Şiranur</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <header class="header scrolled">
+        <div class="header__inner container">
+            <a class="header__brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo"
+                    class="header__logo-img"><span>Berke Şiranur</span></a>
+            <nav class="header__nav" id="main-nav">
+                <a href="../index.html#projects" class="nav__link" data-i18n="nav.projects">Projeler</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn" id="lang-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span class="lang-btn__text">TR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width:12px;height:12px">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
+                        <button class="lang-option" data-lang="en">🇬🇧 English</button>
+                        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                    </div>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle"
+                aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <a href="../index.html#projects" class="project-hero__back">← <span
+                    data-i18n="nav.projects">Projeler</span></a>
+            <h1 class="project-hero__title reveal">🌐 Ad Hoc Routing Demo</h1>
+            <p class="project-hero__desc reveal" data-i18n="projects.adhoc.desc">
+                Raspberry Pi üzerinde DSR ve Flooding protokolleri, RTT görselleştirmesi ile ağ simülasyonu.
+            </p>
+            <div class="project-hero__tags reveal">
+                <span class="tag">Python</span>
+                <span class="tag">UDP</span>
+                <span class="tag">NetworkX</span>
+                <span class="tag">Raspberry Pi</span>
+                <span class="tag">DSR Protocol</span>
+                <span class="tag">Flooding</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">PROTOCOLS</span>
+            <h2 class="section__title reveal">Routing Protocols</h2>
+            <div class="features-list reveal-stagger">
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🔄</div>
+                    <div>
+                        <div class="feature-item__title">Flooding Protocol</div>
+                        <div class="feature-item__desc">Broadcasts packets to all neighbors. Simple, but causes network
+                            congestion. Used as baseline comparison.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🛤️</div>
+                    <div>
+                        <div class="feature-item__title">DSR (Dynamic Source Routing)</div>
+                        <div class="feature-item__desc">On-demand routing with route discovery and caching. Efficient
+                            for ad hoc wireless networks.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📊</div>
+                    <div>
+                        <div class="feature-item__title">RTT Visualization</div>
+                        <div class="feature-item__desc">Real-time Round Trip Time measurement and visualization using
+                            NetworkX graphs.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🍓</div>
+                    <div>
+                        <div class="feature-item__title">Raspberry Pi Hardware</div>
+                        <div class="feature-item__desc">Deployed on physical Pi nodes to simulate real wireless ad hoc
+                            network topology.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">CODE</span>
+            <h2 class="section__title reveal">Code Highlights</h2>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 flooding.py — Flooding Protocol <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">import</span> socket
+<span class="kw">import</span> json
+<span class="kw">import</span> time
+
+<span class="kw">class</span> <span class="cls">FloodingNode</span>:
+    <span class="str">"""Flooding protokolü ile mesaj yayını."""</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, node_id, port=<span class="num">5000</span>):
+        <span class="var">self</span>.node_id = node_id
+        <span class="var">self</span>.seen_messages = <span class="fn">set</span>()
+        <span class="var">self</span>.sock = socket.socket(
+            socket.AF_INET, socket.SOCK_DGRAM
+        )
+        <span class="var">self</span>.sock.setsockopt(
+            socket.SOL_SOCKET, socket.SO_BROADCAST, <span class="num">1</span>
+        )
+
+    <span class="kw">def</span> <span class="fn">flood</span>(<span class="var">self</span>, message, ttl=<span class="num">5</span>):
+        <span class="str">"""Mesajı tüm komşulara yay."""</span>
+        msg_id = <span class="kw">f</span><span class="str">"{self.node_id}_{time.time()}"</span>
+        <span class="var">self</span>.seen_messages.add(msg_id)
+
+        packet = json.dumps({
+            <span class="str">"id"</span>: msg_id,
+            <span class="str">"src"</span>: <span class="var">self</span>.node_id,
+            <span class="str">"data"</span>: message,
+            <span class="str">"ttl"</span>: ttl,
+            <span class="str">"timestamp"</span>: time.time()
+        })
+
+        <span class="var">self</span>.sock.sendto(
+            packet.encode(),
+            (<span class="str">'255.255.255.255'</span>, <span class="num">5000</span>)
+        )</pre>
+                </div>
+            </div>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 dsr.py — Dynamic Source Routing <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">class</span> <span class="cls">DSRNode</span>:
+    <span class="str">"""Dynamic Source Routing protokolü."""</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, node_id):
+        <span class="var">self</span>.node_id = node_id
+        <span class="var">self</span>.route_cache = {}  <span class="cm"># Bulunan rotaları önbelleğe al</span>
+
+    <span class="kw">def</span> <span class="fn">route_discovery</span>(<span class="var">self</span>, destination):
+        <span class="str">"""Hedefe rota bul — RREQ yay."""</span>
+        <span class="kw">if</span> destination <span class="kw">in</span> <span class="var">self</span>.route_cache:
+            <span class="kw">return</span> <span class="var">self</span>.route_cache[destination]
+
+        <span class="cm"># Route Request (RREQ) paketi oluştur</span>
+        rreq = {
+            <span class="str">"type"</span>: <span class="str">"RREQ"</span>,
+            <span class="str">"src"</span>: <span class="var">self</span>.node_id,
+            <span class="str">"dst"</span>: destination,
+            <span class="str">"path"</span>: [<span class="var">self</span>.node_id],
+            <span class="str">"id"</span>: <span class="var">self</span>.next_request_id()
+        }
+
+        <span class="cm"># Tüm komşulara RREQ gönder</span>
+        <span class="var">self</span>.broadcast(rreq)
+
+    <span class="kw">def</span> <span class="fn">handle_route_reply</span>(<span class="var">self</span>, rrep):
+        <span class="str">"""RREP ile rota bilgisini kaydet."""</span>
+        path = rrep[<span class="str">"path"</span>]
+        destination = path[-<span class="num">1</span>]
+        <span class="var">self</span>.route_cache[destination] = path
+        <span class="fn">print</span>(<span class="kw">f</span><span class="str">"✅ Rota bulundu: {' → '.join(path)}"</span>)</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <a href="https://github.com/berkesiranurr" target="_blank" rel="noopener" class="btn btn--primary">🐙
+                GitHub'da İncele</a>
+            <a href="../index.html#projects" class="btn btn--ghost" style="margin-left:1rem;">← Tüm Projeler</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner"><span class="footer__copy">&copy; <span id="year"></span> Hakan Berke
+                    Şiranur</span></div>
+        </div>
+    </footer>
+    <script src="../js/translations.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

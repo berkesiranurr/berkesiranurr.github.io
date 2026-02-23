@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Football Predictor — Hakan Berke Şiranur</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <header class="header scrolled">
+        <div class="header__inner container">
+            <a class="header__brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo"
+                    class="header__logo-img"><span>Berke Şiranur</span></a>
+            <nav class="header__nav" id="main-nav">
+                <a href="../index.html#projects" class="nav__link" data-i18n="nav.projects">Projeler</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn" id="lang-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span class="lang-btn__text">TR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width:12px;height:12px">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
+                        <button class="lang-option" data-lang="en">🇬🇧 English</button>
+                        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                    </div>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle"
+                aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <a href="../index.html#projects" class="project-hero__back">← <span
+                    data-i18n="nav.projects">Projeler</span></a>
+            <h1 class="project-hero__title reveal">⚽ Football Match Predictor</h1>
+            <p class="project-hero__desc reveal" data-i18n="projects.football.desc">
+                Makine öğrenmesi ile futbol maç sonuçlarını tahmin eden API destekli uygulama.
+            </p>
+            <div class="project-hero__tags reveal">
+                <span class="tag">Python</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Flask API</span>
+                <span class="tag">Data Analysis</span>
+                <span class="tag">Web Dashboard</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">ARCHITECTURE</span>
+            <h2 class="section__title reveal">ML Pipeline</h2>
+
+            <div class="architecture reveal">
+                <div class="arch-step card">
+                    <div class="arch-step__num">1</div>
+                    <div class="arch-step__title">Data Collection</div>
+                    <div class="arch-step__desc">API-based match data fetching</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">2</div>
+                    <div class="arch-step__title">Feature Engineering</div>
+                    <div class="arch-step__desc">Team stats & head-to-head</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">3</div>
+                    <div class="arch-step__title">Model Training</div>
+                    <div class="arch-step__desc">ML model with historical data</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">4</div>
+                    <div class="arch-step__title">Prediction</div>
+                    <div class="arch-step__desc">Win/Draw/Loss probabilities</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">FEATURES</span>
+            <h2 class="section__title reveal">Key Features</h2>
+            <div class="features-list reveal-stagger">
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📊</div>
+                    <div>
+                        <div class="feature-item__title">Real-time Data</div>
+                        <div class="feature-item__desc">Live match data fetching from football APIs with automatic
+                            updates.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🤖</div>
+                    <div>
+                        <div class="feature-item__title">ML Prediction</div>
+                        <div class="feature-item__desc">Machine learning models trained on historical match data for
+                            accurate predictions.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🏠</div>
+                    <div>
+                        <div class="feature-item__title">Team Aliasing</div>
+                        <div class="feature-item__desc">Smart team name mapping handles different naming conventions
+                            across data sources.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📈</div>
+                    <div>
+                        <div class="feature-item__title">Web Dashboard</div>
+                        <div class="feature-item__desc">Flask-based dashboard showing predictions, probabilities, and
+                            match analysis.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">CODE</span>
+            <h2 class="section__title reveal">Code Highlights</h2>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 predictor.py — Prediction Pipeline <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">class</span> <span class="cls">MatchPredictor</span>:
+    <span class="str">"""Futbol maç sonucu tahmin motoru."""</span>
+
+    <span class="kw">def</span> <span class="fn">predict_match</span>(<span class="var">self</span>, home_team, away_team):
+        <span class="str">"""İki takım arasındaki maç sonucunu tahmin et."""</span>
+
+        <span class="cm"># Takım istatistiklerini çek</span>
+        home_stats = <span class="var">self</span>.get_team_stats(home_team)
+        away_stats = <span class="var">self</span>.get_team_stats(away_team)
+
+        <span class="cm"># Feature vektörü oluştur</span>
+        features = <span class="var">self</span>.build_features(
+            home_stats, away_stats
+        )
+
+        <span class="cm"># Model ile tahmin yap</span>
+        prediction = <span class="var">self</span>.model.predict_proba(features)
+
+        <span class="kw">return</span> {
+            <span class="str">"home_win"</span>: <span class="fn">round</span>(prediction[<span class="num">0</span>][<span class="num">0</span>] * <span class="num">100</span>, <span class="num">1</span>),
+            <span class="str">"draw"</span>:     <span class="fn">round</span>(prediction[<span class="num">0</span>][<span class="num">1</span>] * <span class="num">100</span>, <span class="num">1</span>),
+            <span class="str">"away_win"</span>: <span class="fn">round</span>(prediction[<span class="num">0</span>][<span class="num">2</span>] * <span class="num">100</span>, <span class="num">1</span>),
+        }</pre>
+                </div>
+            </div>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 data_providers.py — API Data Fetching <span
+                            class="code-block__lang">Python</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">class</span> <span class="cls">FootballDataProvider</span>:
+    <span class="str">"""Futbol verilerini API'den çeken sınıf."""</span>
+
+    <span class="kw">def</span> <span class="fn">fetch_upcoming_matches</span>(<span class="var">self</span>, league_id):
+        <span class="str">"""Yaklaşan maçları çek."""</span>
+        response = requests.get(
+            <span class="kw">f</span><span class="str">"{self.base_url}/fixtures"</span>,
+            params={
+                <span class="str">"league"</span>: league_id,
+                <span class="str">"next"</span>: <span class="num">10</span>,
+                <span class="str">"status"</span>: <span class="str">"NS"</span>  <span class="cm"># Not Started</span>
+            },
+            headers={<span class="str">"X-Auth-Token"</span>: <span class="var">self</span>.api_key}
+        )
+        <span class="kw">return</span> <span class="var">self</span>.parse_matches(response.json())</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <a href="https://github.com/berkesiranurr" target="_blank" rel="noopener" class="btn btn--primary">🐙
+                GitHub'da İncele</a>
+            <a href="../index.html#projects" class="btn btn--ghost" style="margin-left:1rem;">← Tüm Projeler</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner"><span class="footer__copy">&copy; <span id="year"></span> Hakan Berke
+                    Şiranur</span></div>
+        </div>
+    </footer>
+    <script src="../js/translations.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

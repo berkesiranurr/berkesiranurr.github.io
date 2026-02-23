@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather BLE App — Hakan Berke Şiranur</title>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <header class="header scrolled">
+        <div class="header__inner container">
+            <a class="header__brand" href="../index.html"><img src="../assets/logo.svg" alt="Logo"
+                    class="header__logo-img"><span>Berke Şiranur</span></a>
+            <nav class="header__nav" id="main-nav">
+                <a href="../index.html#projects" class="nav__link" data-i18n="nav.projects">Projeler</a>
+                <div class="lang-switcher">
+                    <button class="lang-btn" id="lang-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path
+                                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span class="lang-btn__text">TR</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width:12px;height:12px">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
+                        <button class="lang-option" data-lang="en">🇬🇧 English</button>
+                        <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
+                    </div>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle"
+                aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="container">
+            <a href="../index.html#projects" class="project-hero__back">← <span
+                    data-i18n="nav.projects">Projeler</span></a>
+            <h1 class="project-hero__title reveal">🌤️ Weather BLE App</h1>
+            <p class="project-hero__desc reveal" data-i18n="projects.ble.desc">
+                BLE beacon'ları üzerinden çevresel verileri gösteren Android uygulaması (Kotlin, Jetpack Compose).
+            </p>
+            <div class="project-hero__tags reveal">
+                <span class="tag">Kotlin</span>
+                <span class="tag">BLE (GATT)</span>
+                <span class="tag">Jetpack Compose</span>
+                <span class="tag">Android</span>
+                <span class="tag">Sensor Data</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">ARCHITECTURE</span>
+            <h2 class="section__title reveal">Communication Flow</h2>
+            <div class="architecture reveal">
+                <div class="arch-step card">
+                    <div class="arch-step__num">1</div>
+                    <div class="arch-step__title">BLE Beacon</div>
+                    <div class="arch-step__desc">Environmental sensors</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">2</div>
+                    <div class="arch-step__title">GATT Server</div>
+                    <div class="arch-step__desc">BLE characteristics</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">3</div>
+                    <div class="arch-step__title">Android App</div>
+                    <div class="arch-step__desc">GATT Client reads data</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step card">
+                    <div class="arch-step__num">4</div>
+                    <div class="arch-step__title">Compose UI</div>
+                    <div class="arch-step__desc">Real-time display</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">FEATURES</span>
+            <h2 class="section__title reveal">Key Features</h2>
+            <div class="features-list reveal-stagger">
+                <div class="feature-item card">
+                    <div class="feature-item__icon">📡</div>
+                    <div>
+                        <div class="feature-item__title">BLE Scanner</div>
+                        <div class="feature-item__desc">Auto-discovers nearby BLE beacons broadcasting environmental
+                            sensor data.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🌡️</div>
+                    <div>
+                        <div class="feature-item__title">Sensor Data</div>
+                        <div class="feature-item__desc">Temperature, humidity, and pressure readings from GATT
+                            characteristics.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🎨</div>
+                    <div>
+                        <div class="feature-item__title">Jetpack Compose UI</div>
+                        <div class="feature-item__desc">Modern declarative UI with Material 3 design and smooth
+                            animations.</div>
+                    </div>
+                </div>
+                <div class="feature-item card">
+                    <div class="feature-item__icon">🔋</div>
+                    <div>
+                        <div class="feature-item__title">Low Energy</div>
+                        <div class="feature-item__desc">BLE ensures minimal battery drain while maintaining continuous
+                            communication.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <span class="section__label reveal">CODE</span>
+            <h2 class="section__title reveal">Code Highlights</h2>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 BleScanner.kt — BLE Device Discovery <span
+                            class="code-block__lang">Kotlin</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="kw">class</span> <span class="cls">BleScanner</span>(
+    <span class="kw">private val</span> <span class="var">context</span>: <span class="cls">Context</span>
+) {
+    <span class="kw">private val</span> <span class="var">bluetoothAdapter</span> =
+        <span class="cls">BluetoothAdapter</span>.getDefaultAdapter()
+    <span class="kw">private val</span> <span class="var">scanner</span> =
+        bluetoothAdapter.bluetoothLeScanner
+
+    <span class="kw">fun</span> <span class="fn">startScan</span>(
+        onDeviceFound: (<span class="cls">BluetoothDevice</span>) -> <span class="cls">Unit</span>
+    ) {
+        <span class="kw">val</span> <span class="var">filters</span> = listOf(
+            <span class="cls">ScanFilter</span>.<span class="cls">Builder</span>()
+                .setServiceUuid(WEATHER_SERVICE_UUID)
+                .build()
+        )
+
+        <span class="kw">val</span> <span class="var">settings</span> = <span class="cls">ScanSettings</span>.<span class="cls">Builder</span>()
+            .setScanMode(<span class="cls">ScanSettings</span>.SCAN_MODE_LOW_LATENCY)
+            .build()
+
+        scanner.startScan(filters, settings,
+            <span class="kw">object</span> : <span class="cls">ScanCallback</span>() {
+                <span class="kw">override fun</span> <span class="fn">onScanResult</span>(
+                    callbackType: <span class="cls">Int</span>,
+                    result: <span class="cls">ScanResult</span>
+                ) {
+                    onDeviceFound(result.device)
+                }
+            }
+        )
+    }
+}</pre>
+                </div>
+            </div>
+
+            <div class="code-block reveal">
+                <div class="code-block__header">
+                    <span class="code-block__filename">📄 WeatherScreen.kt — Compose UI <span
+                            class="code-block__lang">Kotlin</span></span>
+                    <button class="code-block__copy">Copy</button>
+                </div>
+                <div class="code-block__body">
+                    <pre><span class="dec">@Composable</span>
+<span class="kw">fun</span> <span class="fn">WeatherScreen</span>(<span class="var">viewModel</span>: <span class="cls">WeatherViewModel</span>) {
+    <span class="kw">val</span> <span class="var">state</span> <span class="kw">by</span> viewModel.uiState.collectAsState()
+
+    <span class="fn">Column</span>(
+        modifier = <span class="cls">Modifier</span>
+            .fillMaxSize()
+            .padding(<span class="num">16</span>.dp),
+        verticalArrangement = <span class="cls">Arrangement</span>.Center
+    ) {
+        <span class="cm">// Sıcaklık kartı</span>
+        <span class="fn">WeatherCard</span>(
+            icon = <span class="str">"🌡️"</span>,
+            label = <span class="str">"Temperature"</span>,
+            value = <span class="str">"${state.temperature}°C"</span>
+        )
+
+        <span class="fn">Spacer</span>(modifier = <span class="cls">Modifier</span>.height(<span class="num">12</span>.dp))
+
+        <span class="cm">// Nem kartı</span>
+        <span class="fn">WeatherCard</span>(
+            icon = <span class="str">"💧"</span>,
+            label = <span class="str">"Humidity"</span>,
+            value = <span class="str">"${state.humidity}%"</span>
+        )
+    }
+}</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <a href="https://github.com/berkesiranurr" target="_blank" rel="noopener" class="btn btn--primary">🐙
+                GitHub'da İncele</a>
+            <a href="../index.html#projects" class="btn btn--ghost" style="margin-left:1rem;">← Tüm Projeler</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner"><span class="footer__copy">&copy; <span id="year"></span> Hakan Berke
+                    Şiranur</span></div>
+        </div>
+    </footer>
+    <script src="../js/translations.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>
